@@ -55,6 +55,10 @@ describe("toTitleCase", () => {
   it("lowercases existing uppercase letters in slug", () => {
     expect(toTitleCase("HELLO-WORLD")).toBe("Hello World");
   });
+
+  it("splits on spaces (from decoded %20)", () => {
+    expect(toTitleCase("my cool  doc")).toBe("My Cool Doc");
+  });
 });
 
 describe("getLastPathSegment", () => {
@@ -86,6 +90,15 @@ describe("getLastPathSegment", () => {
 
   it("returns deepest segment in multi-segment path", () => {
     expect(getLastPathSegment("https://linear.app/team/my-cool-feature")).toBe("my-cool-feature");
+  });
+
+  it("decodes percent-encoded characters", () => {
+    expect(getLastPathSegment("https://example.com/docs/My%20Cool%20Doc")).toBe("My Cool Doc");
+    expect(getLastPathSegment("https://example.com/caf%C3%A9%2Bbar")).toBe("café+bar");
+  });
+
+  it("returns raw segment when percent-encoding is malformed", () => {
+    expect(getLastPathSegment("https://example.com/100%")).toBe("100%");
   });
 });
 
@@ -211,6 +224,11 @@ describe("buildSmartLabel", () => {
   it("returns empty string for prefixonly with empty prefix", () => {
     const rule: SmartLabelDefault = { prefix: "", behavior: "prefixonly" };
     expect(buildSmartLabel("https://example.com/page", rule)).toBe("");
+  });
+
+  it("replaces square brackets from decoded segment with parentheses", () => {
+    const rule: SmartLabelDefault = { prefix: "", behavior: "asis" };
+    expect(buildSmartLabel("https://example.com/Report%20%5Bdraft%5D", rule)).toBe("Report (draft)");
   });
 
   it("works with SmartLabelDefault", () => {

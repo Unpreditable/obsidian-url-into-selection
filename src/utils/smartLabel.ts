@@ -29,7 +29,7 @@ export function isIdLike(segment: string): boolean {
 /** Convert a hyphen/underscore slug to Title Case. */
 export function toTitleCase(segment: string): string {
   return segment
-    .split(/[-_]/)
+    .split(/[-_\s]/)
     .filter((w) => w.length > 0)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
     .join(" ");
@@ -44,7 +44,12 @@ export function getLastPathSegment(rawUrl: string): string {
     pathname = rawUrl.split("?")[0].split("#")[0];
   }
   const segments = pathname.split("/").filter((s) => s.length > 0);
-  return segments[segments.length - 1] ?? "";
+  const last = segments[segments.length - 1] ?? "";
+  try {
+    return decodeURIComponent(last);
+  } catch {
+    return last; // malformed %-sequence — keep as-is
+  }
 }
 
 /**
@@ -88,5 +93,6 @@ export function buildSmartLabel(url: string, rule: SmartLabelRule | SmartLabelDe
   const segment = getLastPathSegment(url);
   if (!segment) return "";
   const transform = TRANSFORMS[rule.behavior] ?? ((s) => s);
-  return rule.prefix + transform(segment);
+  // Obsidian breaks links with [ ] in the label (escaped or not) — swap for ( )
+  return rule.prefix + transform(segment).replace(/\[/g, "(").replace(/\]/g, ")");
 }
