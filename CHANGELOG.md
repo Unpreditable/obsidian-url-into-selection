@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.11.6](https://github.com/Unpreditable/obsidian-url-into-selection/compare/1.11.5...1.11.6) (2026-12-03)
+
+
+### Bug Fixes
+
+* decode URL-encoded characters in Smart Label text ([7a02154](https://github.com/Unpreditable/obsidian-url-into-selection/commit/7a0215461bc28f5e706b0fa6af9d59328836dd91))
+
 ### [1.11.4](///compare/1.11.3...1.11.4) (2025-08-27)
 
 
