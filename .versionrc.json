@@ -10,5 +10,10 @@
     { "type": "test", "hidden": true }
   ],
   "releaseCommitMessageFormat": "chore(release): {{currentTag}}",
-  "tagPrefix": ""
+  "tagPrefix": "",
+  "bumpFiles": [
+    { "filename": "package.json", "type": "json" },
+    { "filename": "package-lock.json", "type": "json" },
+    { "filename": "manifest.json", "type": "json" }
+  ]
 }
